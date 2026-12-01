@@ -1,0 +1,53 @@
+name: Compilar APK Templo de Hermes
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar dependências NPM
+        run: npm install
+
+      - name: Preparar motor astronômico offline
+        run: npm run prepare-vendor
+
+      - name: Adicionar plataforma Android (Capacitor)
+        run: npx cap add android
+
+      - name: Aplicar permissões de notificações e ícones do Templo
+        run: npm run patch-android
+
+      - name: Sincronizar arquivos web com o projeto Android
+        run: npx cap sync android
+
+      - name: Compilar APK Android (Debug Assinado)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: TemploDeHermes-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
