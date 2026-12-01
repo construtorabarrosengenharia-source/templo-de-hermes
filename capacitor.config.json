@@ -1,0 +1,16 @@
+{
+  "appId": "com.barrosengenharia.templodehermes",
+  "appName": "Templo de Hermes",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#06131c",
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_hermes",
+      "iconColor": "#D4AF37",
+      "sound": "default"
+    }
+  }
+}

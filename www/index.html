@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06131c" />
+  <title>Templo de Hermes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/astronomy.browser.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#d4af37" stroke-width="3" />
+          <path d="M32 10 L14 48 M32 10 L50 48" stroke="#f2d680" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M14 36 L32 54 L50 36" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="34" r="5" fill="#f2d680"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">Templo de Hermes</h1>
+        <p class="brand-sub" id="header-date">Carregando matriz...</p>
+      </div>
+    </div>
+    <button class="city-pill" id="btn-toggle-city" title="Alternar cidade de referência astronômica">
+      <span>📍</span>
+      <span id="city-label">Irecê, BA</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TEMPLO (HOJE) -->
+    <section id="tab-templo" class="tab-panel active">
+      <article class="card card-hero">
+        <div class="eyebrow">
+          <span id="sefira-regency">REGÊNCIA DO DIA</span>
+          <span id="leo-age-badge">Léo: --</span>
+        </div>
+        <h2 class="hero-title" id="teaching-title">Carregando ensinamento...</h2>
+        <p class="hero-subtitle" id="sefira-translation"></p>
+
+        <div class="quote-box" id="hermetic-quote"></div>
+        <p class="prose" id="teaching-body"></p>
+
+        <div class="matrix-grid">
+          <div class="matrix-chip">
+            <div class="matrix-chip-label">Princípio Hermético</div>
+            <div class="matrix-chip-val" id="chip-principle">--</div>
+            <div class="matrix-chip-tr" id="chip-principle-tr">--</div>
+          </div>
+          <div class="matrix-chip">
+            <div class="matrix-chip-label">Ferramenta Maçônica</div>
+            <div class="matrix-chip-val" id="chip-tool">--</div>
+            <div class="matrix-chip-tr" id="chip-tool-tr">--</div>
+          </div>
+          <div class="matrix-chip">
+            <div class="matrix-chip-label">Fase Alquímica (Lua)</div>
+            <div class="matrix-chip-val" id="chip-alchemy">--</div>
+            <div class="matrix-chip-tr" id="chip-alchemy-tr">--</div>
+          </div>
+          <div class="matrix-chip">
+            <div class="matrix-chip-label">Hora Planetária Agora</div>
+            <div class="matrix-chip-val" id="chip-hour">--</div>
+            <div class="matrix-chip-tr" id="chip-hour-tr">--</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SINAL DOS CÉUS -->
+      <article class="card card-sky">
+        <div class="eyebrow eyebrow-sky">
+          <span>✦ SINAL DOS CÉUS HOJE</span>
+          <span id="sky-moon-pct">--%</span>
+        </div>
+        <div class="sky-header-flex">
+          <div class="moon-svg-box" id="mini-moon-svg"></div>
+          <div>
+            <div style="font-weight:700;font-size:14.5px;color:#eef3f7;" id="sky-event-title">--</div>
+            <p class="muted" style="margin:3px 0 0;" id="sky-event-advice">--</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- POLIMENTO DA PEDRA (3 COLUNAS) -->
+      <article class="card">
+        <div class="eyebrow">
+          <span>🏛️ O POLIMENTO DA PEDRA</span>
+          <span class="streak-badge" id="streak-badge">🔥 0 dias</span>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="daily-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="muted" id="daily-progress-text">0/3</span>
+        </div>
+
+        <div class="column-item" id="col-forca" data-col="forca">
+          <div class="check-circle">✓</div>
+          <div>
+            <h3 class="col-title">Coluna da Força — Barros Engenharia & Pessoal</h3>
+            <p class="col-desc" id="text-forca"></p>
+          </div>
+        </div>
+
+        <div class="column-item" id="col-beleza" data-col="beleza">
+          <div class="check-circle">✓</div>
+          <div>
+            <h3 class="col-title">Coluna da Beleza — Casamento com Emily</h3>
+            <p class="col-desc" id="text-beleza"></p>
+          </div>
+        </div>
+
+        <div class="column-item" id="col-sabedoria" data-col="sabedoria">
+          <div class="check-circle">✓</div>
+          <div>
+            <h3 class="col-title" id="title-sabedoria">Coluna da Sabedoria — Léo</h3>
+            <p class="col-desc" id="text-sabedoria"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: CÉUS (ASTRONOMIA REAL) -->
+    <section id="tab-ceus" class="tab-panel">
+      <article class="card card-sky">
+        <div class="eyebrow eyebrow-sky">
+          <span>🌌 EFEMÉRIDES REAIS</span>
+          <span id="astro-engine-mode">Offline</span>
+        </div>
+        <div class="sky-header-flex">
+          <div class="moon-svg-box" id="full-moon-svg"></div>
+          <div>
+            <h2 class="hero-title" style="font-size:18px;margin-bottom:3px;" id="astro-moon-name">--</h2>
+            <p class="muted" style="margin:0;" id="astro-moon-detail">--</p>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-label">Nascer do Sol</div>
+            <div class="stat-value" id="astro-sunrise">--:--</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Pôr do Sol</div>
+            <div class="stat-value" id="astro-sunset">--:--</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Iluminação</div>
+            <div class="stat-value" id="astro-illum">--%</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow"><span>🔭 PRÓXIMOS MARCOS CELESTES</span></div>
+        <div id="celestial-events-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">
+          <span>⏳ HORAS PLANETÁRIAS DE HOJE</span>
+          <span id="hours-city-tag">Irecê, BA</span>
+        </div>
+        <p class="muted" style="margin:0 0 10px;">Calculadas entre o nascer e o pôr do sol reais da tua coordenada. Use as janelas destacadas para decisões estratégicas.</p>
+        <div class="hour-list" id="planetary-hours-list"></div>
+      </article>
+    </section>
+
+    <!-- TAB 3: DIÁRIO -->
+    <section id="tab-diario" class="tab-panel">
+      <article class="card">
+        <div class="eyebrow">
+          <span>📜 DIÁRIO DO CONSTRUTOR</span>
+          <span id="journal-date-label">--</span>
+        </div>
+        <p class="muted" style="margin:0 0 10px;">Registra em 2 linhas qual pedra lapidaste hoje, um ajuste no prumo ou uma vitória com a Emily e o Léo.</p>
+        <textarea id="journal-input" rows="4" placeholder="Ex.: Fechei a revisão do projeto sem retrabalho; mantive a calma no Portal do Lar às 18h..."></textarea>
+        <div style="margin-top:10px;">
+          <button class="btn btn-gold" id="btn-save-journal">Salvar Registro de Hoje</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow"><span>🧱 HISTÓRICO RECENTE</span></div>
+        <div id="journal-history-list"></div>
+      </article>
+    </section>
+
+    <!-- TAB 4: ALERTAS & CONFIG -->
+    <section id="tab-alertas" class="tab-panel">
+      <article class="card">
+        <div class="eyebrow">
+          <span>🔔 NOTIFICAÇÕES NATIVAS ANDROID</span>
+          <span class="status-pill status-warn" id="notif-status-pill">Verificando...</span>
+        </div>
+        <p class="muted" style="margin:0 0 12px;">
+          O app agenda automaticamente os próximos <strong>7 dias</strong> no teu Android (funciona 100% offline, inclusive em viagens e obras), com notificações expansíveis e botões diretos <em>✓ Força / ✓ Beleza / ✓ Sabedoria</em>.
+        </p>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">🌅 Ritual Matinal (3 Colunas + Céus)</div>
+            <div class="muted">Notificação expansível com botões diretos</div>
+          </div>
+          <input type="time" id="time-morning" value="06:30" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">📐 Checagem de Prumo (Meio-Dia)</div>
+            <div class="muted">Foco operacional e Hora Planetária</div>
+          </div>
+          <input type="time" id="time-noon" value="12:00" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">🏡 Portal do Lar (Chave da Polaridade)</div>
+            <div class="muted">Deixar a obra fora e entrar inteiro em casa</div>
+          </div>
+          <input type="time" id="time-evening" value="18:00" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">🌙 Fechamento do Templo</div>
+            <div class="muted">Revisar colunas e registrar no Diário</div>
+          </div>
+          <input type="time" id="time-night" value="21:00" />
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-gold" id="btn-sync-notifs">Ativar e Sincronizar 7 Dias de Alertas</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn btn-outline" id="btn-test-notif">Testar Alerta (5s)</button>
+          <button class="btn btn-outline" id="btn-clear-notifs">Pausar Alertas</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow"><span>⚙️ DADOS DA LINHAGEM & COORDENADAS</span></div>
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">Cidade de Referência</div>
+            <div class="muted">Calibra Nascer/Pôr do Sol e Horas Planetárias</div>
+          </div>
+          <select id="select-city" style="width:140px;">
+            <option value="irece">Irecê, BA</option>
+            <option value="barra">Barra, BA</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">Nascimento do Léo</div>
+            <div class="muted">Adapta automaticamente a Coluna da Sabedoria</div>
+          </div>
+          <input type="date" id="input-leo-birth" style="width:148px;" />
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-tab="templo">
+      <span class="nav-icon">🏛️</span>
+      <span>Templo</span>
+    </button>
+    <button class="nav-btn" data-tab="ceus">
+      <span class="nav-icon">🌌</span>
+      <span>Céus</span>
+    </button>
+    <button class="nav-btn" data-tab="diario">
+      <span class="nav-icon">📜</span>
+      <span>Diário</span>
+    </button>
+    <button class="nav-btn" data-tab="alertas">
+      <span class="nav-icon">🔔</span>
+      <span>Alertas</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
